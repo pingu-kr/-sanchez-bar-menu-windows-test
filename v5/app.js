@@ -1,7 +1,7 @@
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)]
 const languages=['ko','en','ja']
 const words=[
- ['전 한 장에 막걸리 한 사발.','메뉴판 보기','주문은 바에서 해주세요.','이용 안내','이용 시간','2시간','화장실','1층 · 0000* (테스트용)','물','냉장고에서 꺼내 드세요.','메뉴 이름이나 재료 검색','취소','검색 결과가 없어요.','알레르기가 있다면 직원에게 알려주세요.','닫기','테스트용 QR입니다. 이 화면에서는 와이파이에 연결할 수 없어요.','주문'],
+ ['전 한 장에 막걸리 한 사발.','메뉴판 보기','주문은 바에서 해주세요.','이용 안내','이용 시간','2시간','화장실','1층 · 비밀번호 0000* (테스트용)','물','냉장고에서 꺼내 드세요.','메뉴 이름이나 재료 검색','취소','검색 결과가 없어요.','알레르기가 있다면 직원에게 알려주세요.','닫기','테스트용 QR입니다. 이 화면에서는 와이파이에 연결할 수 없어요.','주문'],
  ['Crisp jeon, a bowl of makgeolli.','View menu','Please order at the bar.','Bar info','Time','Two hours per table.','Restroom','1st floor · Code 0000* (demo)','Water','Help yourself from the fridge.','Search dishes or ingredients','Cancel','No matches found.','Please tell us about any allergies.','Close','Demo image only. Wi-Fi access is disabled.','Orders'],
  ['今夜はチヂミとマッコリで乾杯。','メニューを見る','ご注文はカウンターでお願いします。','ご案内','時間','ご利用は2時間までです。','お手洗い','1階 · 暗証番号 0000*（テスト用）','お水','冷蔵庫からご自由にどうぞ。','料理名や食材で検索','取消','見つかりませんでした。','アレルギーのある方はスタッフにお知らせください。','閉じる','テスト画像です。Wi-Fiには接続できません。','ご注文']
 ]
@@ -74,7 +74,8 @@ $('#cancel').onclick=()=>{reset();$('#menu').scrollIntoView();sync()}
 $('#home').onclick=()=>{reset();scrollTo(0,0);$('#enter').focus({preventScroll:true})}
 function show(pane){
  const wifi=pane==='wifi'
- $('dl').hidden=wifi;$('#qr').hidden=!wifi
+ $('dl').setAttribute('aria-hidden',wifi)
+ $('#qr').setAttribute('aria-hidden',!wifi)
  all('[data-pane]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pane===pane))
  if(!dialog.open){
   dialog.showModal()
