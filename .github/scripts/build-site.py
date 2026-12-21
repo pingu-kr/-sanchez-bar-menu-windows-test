@@ -1,0 +1,55 @@
+from pathlib import Path
+import shutil, sys
+from PIL import Image, ImageDraw
+
+root=Path('.').resolve()
+out=root/'_site'
+if out.exists(): shutil.rmtree(out)
+out.mkdir()
+def copy_version(src, dest):
+    src=Path(src); dest=Path(dest)
+    if not src.exists(): raise SystemExit(f'missing {src}')
+    dest.mkdir(parents=True, exist_ok=True)
+    for p in src.rglob('*'):
+        if p.is_dir(): continue
+        if 'screenshots' in p.parts: continue
+        if p.name in {'qr-menu.png','qr-menu-v2.png'}: continue
+        target=dest/p.relative_to(src)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        if p.suffix=='.html':
+            text=p.read_text(encoding='utf-8', errors='ignore').replace('1004*','0000*')
+            target.write_text(text, encoding='utf-8')
+        else:
+            shutil.copyfile(p, target)
+    # Replace real Wi-Fi QR with a generated test placeholder
+    img=Image.new('RGB',(480,480),'white'); d=ImageDraw.Draw(img)
+    for x in range(40,441,40):
+        for y in range(40,441,40):
+            if (x*7+y*13)%3==0: d.rectangle([x,y,x+18,y+18],fill='black')
+    d.text((170,225),'TEST QR',fill='black')
+    img.save(dest/'assets'/'IMG_1542.jpg', quality=85)
+# v1 = root index.html + root assets
+copy_version('index.html','_tmp_v1') if False else None
+# Build v1 manually
+(out/'v1').mkdir(parents=True, exist_ok=True)
+shutil.copytree('assets', out/'v1'/'assets', dirs_exist_ok=True)
+(out/'v1'/'index.html').write_text((root/'index.html').read_text(encoding='utf-8').replace('1004*','0000*'), encoding='utf-8')
+# placeholder for v1
+from PIL import Image as _I, ImageDraw as _D
+img=_I.new('RGB',(480,480),'white'); d=_D.Draw(img)
+for x in range(40,441,40):
+    for y in range(40,441,40):
+        if (x*7+y*13)%3==0: d.rectangle([x,y,x+18,y+18],fill='black')
+img.save(out/'v1'/'assets'/'IMG_1542.jpg', quality=85)
+copy_version('v2','_site/v2')
+copy_version('v3','_site/v3')
+shutil.copytree(out/'v3', out/'latest', dirs_exist_ok=True)
+(out/'index.html').write_text('''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sanchez Menu Test</title><style>body{font-family:sans-serif;max-width:520px;margin:40px auto;padding:0 20px}h1{font-size:24px}a{display:block;padding:14px;margin:10px 0;border:1px solid #ccc;color:#111;text-decoration:none}</style></head><body><h1>Sanchez Menu — Test Versions</h1><p>공개 테스트용 버전 선택 페이지입니다. 실제 운영 정보는 포함되지 않습니다.</p><a href="v1/">v1 — 기존 버전</a><a href="v2/">v2 — 미색 메뉴판</a><a href="v3/">v3 — 첫 화면 개선</a><a href="latest/">latest — 가장 최신 버전 (v3)</a></body></html>''', encoding='utf-8')
+# Security scan: fail if real passcode or secrets remain in _site
+bad=[]
+for p in out.rglob('*'):
+    if p.is_file() and p.suffix in {'.html','.js','.md','.txt'}:
+        t=p.read_text(encoding='utf-8', errors='ignore')
+        if '1004*' in t or 'ghp_' in t or 'sk-' in t or 'BEGIN PRIVATE' in t: bad.append(str(p))
+if bad: raise SystemExit(f'SENSITIVE CONTENT FOUND: {bad}')
+print('site built and sanitized')
