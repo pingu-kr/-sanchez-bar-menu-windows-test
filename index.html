@@ -176,15 +176,20 @@ main {
     url("assets/sanchez-notice-beach-bar-portrait.png") center -58px / cover no-repeat;
 }
 .notice.closed { display: none; }
+body.notice-open {
+  overflow: hidden;
+  height: 100dvh;
+}
 .notice-card {
   position: relative;
   width: min(100%, 560px);
-  min-height: 390px;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
+  justify-content: center;
   padding: 26px 24px 30px;
-  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
-  background: linear-gradient(rgba(8, 36, 46, 0.67), rgba(8, 36, 46, 0.54));
+  border-radius: 0;
+  background: linear-gradient(rgba(8, 36, 46, 0.75), rgba(8, 36, 46, 0.65));
   color: var(--cream);
   text-align: center;
 }
@@ -594,13 +599,15 @@ function openMenu() {
   els.backToNotice.innerHTML = HOME_ICON;
   els.notice.classList.add("closed");
   els.backToNotice.hidden = false;
+  document.body.classList.remove("notice-open");
   window.scrollTo({ top: 0, behavior: "instant" });
 }
 
 function openNotice() {
   els.notice.classList.remove("closed");
   els.backToNotice.hidden = true;
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  document.body.classList.add("notice-open");
+  window.scrollTo({ top: 0, behavior: "instant" });
 }
 
 document.addEventListener("click", (event) => {
@@ -641,6 +648,7 @@ instagramLink.innerHTML = INSTAGRAM_ICON;
 els.notice.querySelector(".notice-card").append(instagramLink);
 
 render();
+document.body.classList.add("notice-open");
 </script>
 </body>
 </html>
