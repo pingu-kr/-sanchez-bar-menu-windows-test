@@ -1,9 +1,10 @@
-# 윈도우 테스트용 복사본
+﻿# 윈도우 테스트용 메뉴판
 
-이 폴더는 원본 `sanchez-analysis`를 복사한 **윈도우 테스트용** 사본입니다.
-
-- 원본 위치: `C:\Users\hjban\AppData\Local\Temp\opencode\sanchez-analysis`
+- 저장소: https://github.com/pingu-kr/-sanchez-bar-menu-windows-test
+- 파일: index.html
+- 메뉴판: 흰 배경 마스트헤드 + 팩트 스트립 + 챕터형 메뉴 (사진 없음)
+- 기능: 한국어 / English / 日本語, 메뉴 검색, 카테고리 스크롤 스파이, 공지, Wi-Fi QR, Instagram
+- 로컬 테스트: http://127.0.0.1:8085/index.html
+- 같은 네트워크(아이폰): http://192.168.0.194:8085/index.html
 - 원본 파일은 수정하지 않았습니다.
-- 이 폴더의 파일은 테스트 목적으로만 사용하세요.
-- 표시: 윈도우 테스트용 (Windows Test)
-- 수정 내용: `index.html`의 메뉴 데이터 정규식을 CRLF(`\r\n`)에서도 동작하도록 고쳤습니다.
+

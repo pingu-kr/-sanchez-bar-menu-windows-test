@@ -3,441 +3,214 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#143f4c">
-<meta name="description" content="Sanchez 막걸리 · Beach Bar Menu">
-<title>Sanchez 막걸리</title>
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Sanchez Makgeolli — An-guk, Seoul.">
+<title>Sanchez Makgeolli</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono&family=Noto+Sans+JP:wght@400;600&family=Noto+Sans+KR:wght@400;600;700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root {
-  --coral: #e85d4a;
-  --ocean: #143f4c;
-  --cream: #fff8e9;
-  --ink: #173b43;
-  --gold: #ffd782;
-  --amber: #f1b44d;
-  --surface: rgba(241, 223, 199, 0.92);
-  --surface-dark: rgba(8, 36, 46, 0.88);
-  --border-soft: rgba(99, 68, 43, 0.32);
-  --shadow-card: 0 18px 50px rgba(0, 0, 0, 0.35);
-  --shadow-tab: 0 7px 22px rgba(24, 61, 72, 0.15);
-  --radius-lg: 26px;
-  --radius-md: 17px;
-  --radius-sm: 12px;
-  --font-body: "Noto Sans KR", "Noto Sans JP", system-ui, sans-serif;
-  --font-display: "Playfair Display", "Noto Sans KR", serif;
-  --font-mono: "DM Mono", monospace;
+:root{
+  --white:#fff; --paper:#fbfaf7; --ink:#14120e; --muted:#6f6a5f; --faint:#9a9488;
+  --rule:#e6e0d2; --accent:#b23a26; --accent-soft:#f3e2dc;
+  --serif:"Playfair Display","Noto Sans KR",serif; --sans:"Noto Sans KR","Noto Sans JP",sans-serif;
 }
-
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-body {
-  margin: 0;
-  min-height: 100dvh;
-  background: radial-gradient(circle at 50% 0, #fff8e9 0, #f5ebdd 52%, #f0e1cd 100%);
-  color: var(--ink);
-  font: 15px/1.65 var(--font-body);
-  -webkit-font-smoothing: antialiased;
-}
-
-/* Hero */
-.hero {
-  height: 315px;
-  background: linear-gradient(rgba(11, 38, 48, 0.13), rgba(11, 38, 48, 0.27)),
-    url("assets/sanchez-beach-bar-night.png") center / cover no-repeat;
-  position: relative;
-}
-@media (min-width: 680px) { .hero { height: 390px; } }
-
-/* Category tabs - thumb zone, horizontal scroll */
-.tabs {
-  position: sticky;
-  top: 0;
-  z-index: 15;
-  margin: 0;
-  display: flex;
-  flex-wrap: nowrap;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
-  gap: 8px;
-  padding: 12px 16px;
-  background: rgba(16, 68, 80, 0.92);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
-}
-.tabs::-webkit-scrollbar { display: none; }
-.tabs a {
-  flex-shrink: 0;
-  color: var(--cream);
-  font-size: 15px;
-  font-weight: 800;
-  text-decoration: none;
-  padding: 10px 16px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
-  transition: background 0.15s ease, color 0.15s ease;
-  min-height: 44px;
-  display: flex;
-  align-items: center;
-}
-.tabs a.active {
-  background: var(--amber);
-  color: var(--ink);
-}
-
-/* Menu */
-main {
-  max-width: 760px;
-  margin: 0 auto;
-  padding: 16px 20px calc(82px + 52vh);
-  background: var(--surface);
-  border-radius: 0 0 30px 30px;
-  box-shadow: 0 -10px 34px rgba(134, 102, 70, 0.07);
-}
-.section {
-  padding-top: 22px;
-  scroll-margin-top: 0;
-  display: none;
-}
-.section.active { display: block; }
-.section:first-child { padding-top: 6px; }
-@media (min-width: 680px) {
-  .section { padding-top: 26px; }
-  .section:first-child { padding-top: 8px; }
-}
-.section h2 {
-  margin: 0 0 14px;
-  padding-bottom: 12px;
-  overflow-wrap: anywhere;
-  line-height: 1.25;
-  border-bottom: 2px solid var(--coral);
-  font: 600 28px/1 var(--font-display);
-}
-.section .label {
-  float: right;
-  color: #8b6656;
-  font: 12px var(--font-mono);
-}
-.item {
-  padding: 16px 0;
-  border-bottom: 1px solid var(--border-soft);
-}
-.item:last-child { border-bottom: 0; }
-.top {
-  display: flex;
-  gap: 12px;
-  justify-content: space-between;
-  align-items: baseline;
-}
-.top > span:first-child {
-  font-size: 18px;
-  font-weight: 800;
-  min-width: 0;
-  overflow-wrap: anywhere;
-  line-height: 1.3;
-}
-.price {
-  white-space: nowrap;
-  color: var(--coral);
-  font: 700 17px/1 Arial, Helvetica, sans-serif;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: -0.03em;
-  padding-top: 2px;
-}
-.item p {
-  margin: 5px 0 0;
-  color: #4a6570;
-  font-size: 14px;
-  line-height: 1.5;
-  word-break: keep-all;
-}
-[lang="ja"] .item p {
-  word-break: normal;
-  overflow-wrap: anywhere;
-  white-space: normal;
-}
-[lang="ja"] .top > span:first-child {
-  min-width: 0;
-  overflow-wrap: anywhere;
-  word-break: normal;
-}
-
-/* Welcome / notice overlay */
-.notice {
-  position: fixed;
-  inset: 0;
-  z-index: 30;
-  display: grid;
-  place-items: end center;
-  background: url("assets/sanchez-notice-beach-bar-portrait.png") center -58px / cover no-repeat;
-}
-.notice.closed { display: none; }
-body.notice-open {
-  overflow: hidden;
-  height: 100dvh;
-}
-body.notice-open main,
-body.notice-open .tabs {
-  visibility: hidden;
-}
-.notice-card {
-  position: relative;
-  width: min(100%, 560px);
-  min-height: 390px;
-  display: flex;
-  flex-direction: column;
-  padding: 26px 24px 30px;
-  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
-  background: #08242eaa;
-  color: var(--cream);
-  text-align: center;
-}
-.notice h1 {
-  margin: 0 0 6px;
-  color: var(--gold);
-  font-size: 22px;
-}
-.notice p {
-  margin: 0;
-  padding: 10px 0;
-  font-size: 17px;
-  font-weight: 600;
-}
-.notice p + p { border-top: 1px solid rgba(255, 246, 223, 0.26); }
-.notice p strong {
-  color: var(--gold);
-  font-weight: 800;
-  letter-spacing: 0.02em;
-}
-.notice .choices {
-  display: flex;
-  gap: 7px;
-  margin-bottom: 17px;
-}
-.notice .choices button {
-  flex: 1;
-  height: 44px;
-  padding: 0 8px;
-  border: 0;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.13);
-  color: #fff;
-  font: 800 16px/1.05 var(--font-body);
-  cursor: pointer;
-  transition: background 0.15s ease;
-}
-.notice .choices button.active {
-  background: var(--amber);
-  color: #18343b;
-}
-.notice #enter {
-  width: 100%;
-  margin-top: 12px;
-  padding: 16px 18px;
-  border: 0;
-  border-radius: 999px;
-  background: var(--amber);
-  color: var(--ink);
-  font: 800 18px var(--font-body);
-  cursor: pointer;
-  min-height: 52px;
-}
-[lang="ja"] #notice-copy p:last-child {
-  font-size: clamp(12px, 3.7vw, 14px);
-  letter-spacing: normal;
-  white-space: normal;
-  overflow-wrap: anywhere;
-}
-
-/* Wi-Fi panel */
-.wifi-panel {
-  position: fixed;
-  inset: 0;
-  z-index: 40;
-  display: grid;
-  place-items: center;
-  padding: 24px;
-  background: linear-gradient(rgba(7, 21, 29, 0.27), rgba(7, 21, 29, 0.69)),
-    url("assets/sanchez-notice-beach-bar-portrait.png") center / cover no-repeat;
-}
-.wifi-panel[hidden] { display: none; }
-.wifi-card {
-  position: relative;
-  width: min(100%, 420px);
-  padding: 35px 24px 26px;
-  border-radius: var(--radius-lg);
-  background: var(--surface-dark);
-  color: var(--cream);
-  text-align: center;
-  box-shadow: var(--shadow-card);
-}
-.wifi-card h1 {
-  margin: 0;
-  color: var(--gold);
-  font-size: 24px;
-}
-.wifi-card p {
-  margin: 8px 0 18px;
-}
-.wifi-card img {
-  display: block;
-  width: min(100%, 270px);
-  margin: 0 auto;
-  border: 10px solid #fffdf6;
-  border-radius: 8px;
-}
-.wifi-card .wifi-note {
-  margin: 17px 0 0;
-  color: var(--gold);
-  font-weight: 800;
-}
-.wifi-home {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  width: 48px;
-  height: 48px;
-  border: 0;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.15);
-  color: #fff;
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-}
-.wifi-home svg {
-  width: 22px;
-  height: 22px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2.2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.wifi-link {
-  border: 0;
-  border-radius: 999px;
-  padding: 4px 11px;
-  background: var(--amber);
-  color: var(--ink);
-  font: 800 15px/1.15 var(--font-body);
-  cursor: pointer;
-}
-.wifi-return {
-  border: 0;
-  border-radius: 999px;
-  padding: 11px 18px;
-  background: var(--gold);
-  color: var(--ink);
-  font: 800 17px var(--font-body);
-  cursor: pointer;
-}
-
-/* Floating home button - thumb zone */
-#back-to-notice {
-  position: fixed;
-  right: 16px;
-  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
-  z-index: 25;
-  width: 52px;
-  height: 52px;
-  border: 0;
-  border-radius: 999px;
-  padding: 0;
-  display: grid;
-  place-items: center;
-  background: rgba(16, 68, 80, 0.85);
-  color: var(--cream);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  cursor: pointer;
-}
-#back-to-notice[hidden] { display: none; }
-#back-to-notice svg {
-  width: 22px;
-  height: 22px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2.2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-/* Instagram */
-#instagram-link {
-  position: absolute;
-  top: 16px;
-  right: 16px;
-  width: 48px;
-  height: 48px;
-  display: grid;
-  place-items: center;
-  border: 0;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #833ab4 0%, #fd1d1d 52%, #fcaf45 100%);
-  color: #fff;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.38);
-}
-#instagram-link svg {
-  width: 23px;
-  height: 23px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .tabs { transition: none; }
-}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100dvh;background:var(--white);color:var(--ink);font:16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+button,input{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
+.skip{position:absolute;left:-999px}
+.skip:focus{position:fixed;left:12px;top:12px;z-index:200;background:var(--accent);color:#fff;padding:10px 16px;border-radius:999px;font-weight:700}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+/* Masthead — Noma/EMP restraint, no photography */
+.masthead{border-bottom:1px solid var(--rule);padding:44px 22px 30px}
+.masthead-inner{max-width:640px;margin:0 auto}
+.masthead .kicker{text-align:center;color:var(--muted);font-size:11px;letter-spacing:.32em;text-transform:uppercase}
+.masthead h1{margin:16px 0 4px;text-align:center;font:600 clamp(46px,12vw,72px)/1 var(--serif);letter-spacing:-.01em}
+.masthead h1 .sub{display:block;margin-top:10px;font:500 12px var(--sans);letter-spacing:.5em;text-transform:uppercase;color:var(--accent)}
+.masthead .tagline{text-align:center;margin:18px auto 0;max-width:440px;font-size:15px;color:var(--muted)}
+/* Facts strip — service data up front (Maison Noir / Fat Duck prep) */
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin-top:28px}
+.facts div{padding:14px 6px;text-align:center;border-left:1px solid var(--rule)}
+.facts div:first-child{border-left:0}
+.facts b{display:block;font:600 17px var(--serif)}
+.facts span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.12em}
+/* Language + search live here, not in sticky bar */
+.controls{max-width:640px;margin:0 auto;padding:18px 22px 0}
+.langs{display:flex;gap:8px}
+.langs button{flex:1;min-height:44px;border-radius:999px;border:1px solid var(--rule);background:var(--paper);color:var(--muted);font-weight:600}
+.langs button.active{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:700}
+.search{display:flex;gap:8px;margin-top:10px}
+.search input{flex:1;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--rule);background:var(--paper);color:var(--ink)}
+.search input::placeholder{color:var(--faint)}
+.search button{min-width:44px;border-radius:999px;border:1px solid var(--rule);background:var(--paper);color:var(--muted);font-size:18px}
+/* Slim sticky chapter nav only */
+.chipsbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule);padding:10px 16px}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;max-width:640px;margin:0 auto}
+.chips::-webkit-scrollbar{display:none}
+.chips a{flex:none;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--rule);color:var(--muted);font-weight:600;font-size:14px}
+.chips a.active{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+/* Chapters */
+main{max-width:640px;margin:0 auto;padding:30px 22px 80px}
+.intro{padding:0 0 26px;border-bottom:1px solid var(--rule);color:var(--muted);font-size:14px}
+.section{scroll-margin-top:68px;padding-top:42px}
+.section-head{display:flex;align-items:baseline;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--ink)}
+.section-head .roman{font:700 13px var(--sans);color:var(--accent);letter-spacing:.18em}
+.section-head h2{margin:0;font:600 clamp(30px,8vw,40px)/1.05 var(--serif)}
+.section-head .count{margin-left:auto;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.14em}
+.item{padding:20px 0 18px;border-bottom:1px solid var(--rule)}
+.item:last-child{border-bottom:0}
+.item-head{display:flex;align-items:baseline;gap:14px}
+.item-head .name{font:600 19px/1.35 var(--serif)}
+.item-head .price{margin-left:auto;font:600 15px var(--sans);font-variant-numeric:tabular-nums;white-space:nowrap}
+.badge{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font:700 11px var(--sans);letter-spacing:.08em;vertical-align:middle}
+.item .desc{margin:6px 0 0;color:#4f4a41;font-size:15px;line-height:1.75;word-break:keep-all}
+.no-results{display:none;padding:28px 0;text-align:center;color:var(--muted)}
+.item.hidden-item{display:none}
+.section.empty{display:none}
+footer{max-width:640px;margin:0 auto;padding:30px 22px 48px;border-top:1px solid var(--rule);text-align:center;color:var(--muted);font-size:13px}
+footer b{display:block;margin-bottom:8px;color:var(--accent);font-size:11px;letter-spacing:.28em;text-transform:uppercase}
+/* Notice — full sheet with fact cards */
+.notice{position:fixed;inset:0;z-index:80;display:grid;place-items:end center;background:rgba(20,18,14,.55);backdrop-filter:blur(4px)}
+.notice.hidden{display:none}
+.notice-card{width:min(100%,560px);padding:28px 26px 30px;border-radius:20px 20px 0 0;background:var(--white);border-top:3px solid var(--ink);text-align:center}
+.notice-lang{display:flex;gap:8px;margin-bottom:18px}
+.notice-lang button{flex:1;min-height:44px;border-radius:999px;border:1px solid var(--rule);background:var(--paper);color:var(--muted);font-weight:700}
+.notice-lang button.active{background:var(--ink);border-color:var(--ink);color:#fff}
+.notice-card h2{margin:0 0 14px;font:600 22px var(--serif);color:var(--accent)}
+.fact-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:left}
+.fact-grid div{padding:14px 16px;border:1px solid var(--rule);border-radius:14px;background:var(--paper);font-size:14px;line-height:1.6}
+.fact-grid b{display:block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.wifi-link{display:inline-block;margin-top:4px;border:2px solid var(--accent);border-radius:999px;padding:9px 18px;background:none;color:var(--accent);font-weight:700}
+.notice-enter{width:100%;margin-top:18px;min-height:52px;border:0;border-radius:999px;background:var(--ink);color:#fff;font-size:16px;font-weight:700}
+/* Wi-Fi dialog */
+dialog.wifi{width:min(92vw,400px);padding:0;border:2px solid var(--rule);border-radius:18px;background:var(--white);color:var(--ink)}
+dialog.wifi::backdrop{background:rgba(20,18,14,.85)}
+.wifi-card{position:relative;padding:30px 26px 28px;text-align:center}
+.wifi-card h2{margin:0 0 8px;color:var(--accent);font:600 22px var(--serif)}
+.wifi-card p{margin:8px 0 16px;color:var(--muted);font-size:14px}
+.wifi-card img{display:block;width:min(100%,240px);margin:0 auto;border:8px solid #fff;border-radius:8px}
+.wifi-card .note{margin:16px 0 0;color:var(--accent);font-weight:700;font-size:13px}
+.wifi-close{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:999px;border:1px solid var(--rule);background:var(--paper);color:var(--muted);font-size:20px}
+/* Floating */
+.back,.instagram{position:fixed;bottom:18px;z-index:60;width:48px;height:48px;border-radius:999px;display:grid;place-items:center}
+.back{right:16px;border:1px solid var(--rule);background:var(--white);color:var(--muted)}
+.back[hidden]{display:none}
+.instagram{left:16px;background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);color:#fff}
+.instagram svg{width:22px;height:22px}
+.back svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:480px){.facts{grid-template-columns:repeat(2,1fr)}.facts div:nth-child(3){border-left:0}.masthead{padding:36px 18px 26px}main{padding:24px 16px 72px}}
+@media print{.chipsbar,.back,.instagram,.notice{display:none!important}body{background:#fff}}
 </style>
 </head>
 <body>
-<header class="hero" aria-hidden="true"></header>
-<nav class="tabs" id="tabs" aria-label="메뉴 카테고리"></nav>
-<main id="menu"></main>
+<a class="skip" href="#menu">Skip to menu</a>
+<header class="masthead">
+  <div class="masthead-inner">
+    <p class="kicker">An-guk · Seoul · Est. 2023</p>
+    <h1>Sanchez<span class="sub" id="wordmark">막걸리</span></h1>
+    <p class="tagline" id="tagline"></p>
+    <div class="facts" aria-label="Service facts">
+      <div><b>2 hr</b><span>Table time</span></div>
+      <div><b>1st fl.</b><span>Restroom</span></div>
+      <div><b>1004*</b><span>Passcode</span></div>
+      <div><b>Self</b><span>Water</span></div>
+    </div>
+  </div>
+</header>
+<div class="controls">
+  <div class="langs" id="langs" role="group" aria-label="Language"></div>
+  <div class="search"><input type="search" id="search" aria-label="Search menu" placeholder="Search by name or ingredient…"><button type="button" id="search-clear" aria-label="Clear search">×</button></div>
+</div>
+<div class="chipsbar"><nav class="chips" id="chips" aria-label="Chapters"></nav></div>
+<main id="menu">
+  <p class="intro" id="intro"></p>
+  <div id="sections"></div>
+  <p class="no-results" id="no-results"></p>
+</main>
+<footer><b>Sanchez Makgeolli</b><span id="foot"></span></footer>
 
-<section class="notice" id="notice" aria-labelledby="notice-title">
+<section class="notice" id="notice" role="dialog" aria-modal="true" aria-labelledby="notice-title">
   <div class="notice-card">
-    <div class="choices" id="notice-language" role="group" aria-label="언어 선택"></div>
-    <h1 id="notice-title"></h1>
-    <div id="notice-copy"></div>
-    <button type="button" id="enter"></button>
+    <div class="notice-lang" id="notice-lang"></div>
+    <h2 id="notice-title"></h2>
+    <div class="fact-grid" id="notice-lines"></div>
+    <button class="notice-enter" id="notice-enter"></button>
   </div>
 </section>
-
-<section class="wifi-panel" id="wifi-panel" hidden aria-labelledby="wifi-title">
+<dialog class="wifi" id="wifi" aria-labelledby="wifi-title">
   <div class="wifi-card">
-    <button type="button" class="wifi-home" id="wifi-home" aria-label="닫기">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7"></path><path d="M5 9.5V21h14V9.5"></path><path d="M9 21v-6h6v6"></path></svg>
-    </button>
-    <h1 id="wifi-title"></h1>
-    <p id="wifi-copy"></p>
-    <img src="assets/IMG_1542.jpg" alt="Wi-Fi 연결 QR 코드" width="270" height="270">
-    <p class="wifi-note" id="wifi-note"></p>
+    <button class="wifi-close" id="wifi-close" aria-label="Close Wi-Fi panel">×</button>
+    <h2 id="wifi-title"></h2><p id="wifi-copy"></p>
+    <img src="assets/IMG_1542.jpg" alt="Wi-Fi QR code" loading="lazy" decoding="async">
+    <p class="note" id="wifi-note"></p>
   </div>
-</section>
-
-<button type="button" id="back-to-notice" hidden aria-label="이용 안내로 돌아가기"></button>
-
+</dialog>
+<button class="back" id="back" hidden aria-label="Back to notice"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9.5V21h14V9.5"/><path d="M9 21v-6h6v6"/></svg></button>
 <script>
-"use strict";
-
-const MENU_DATA = [["jeon", "JEON & FOOD", [["미국 감자전", "American Potato Jeon", "アメリカンじゃがいもチヂミ", "산체스 막걸리의 시그니처 메뉴. 스위스의 대표적 가정식 ‘뢰스티’에서 착안한 요리. 얇게 채썬 감자에 베이컨, 새우 등을 같이 버무려 부쳐낸 감자전.", "Sanchez’s signature. Inspired by Swiss rösti: finely shredded potato, bacon and shrimp pan-fried until crisp.", "Sanchezのシグネチャー。スイスの家庭料理ロシュティから着想を得た、細切りじゃがいも、ベーコン、えびを香ばしく焼いたチヂミです。", "15,000"], ["계란후라이", "Fried Egg", "目玉焼き", "바삭한 전에 곁들이기 좋은 계란후라이.", "A fried egg to enjoy alongside your jeon.", "チヂミに添えて楽しむ目玉焼き。", "1,000"], ["바지락 술찜", "Clam Sake Stew", "あさりの酒蒸し", "유럽의 바지락 술찜과 일본의 ‘아사리노 사카무시’ 그 중간쯤 있는 요리. 바지락 육수에 청주의 부드러움과 청양고추의 칼칼함을 더한 국물안주.", "Somewhere between European clams in wine and Japanese asari no sakamushi, with clam broth, Korean rice wine and a chili kick.", "ヨーロッパの貝の酒蒸しと日本のあさりの酒蒸しの中間のような一品。貝のだしに清酒のまろやかさと青唐辛子の辛みを加えました。", "15,000"], ["부추 꼬꼬전", "Chicken & Chive Jeon", "鶏肉とニラのチヂミ", "갈비양념에 재운 닭다리살과 피를 맑게 해주는 부추의 만남. 색다른 전이 먹어보고 싶다면 추천.", "Marinated chicken thigh and generous chives come together in this distinctive jeon.", "カルビだれに漬けた鶏もも肉とたっぷりのニラのチヂミ。いつもと違うチヂミを試したい方におすすめです。", "18,000"], ["김치전", "Kimchi Jeon", "キムチチヂミ", "Simple is the best. 다 아는 그 맛이지만 바삭하니 맛있음. 계란후라이 추가 +1,000원.", "Simple is best: the familiar, irresistible crisp kimchi pancake. Add a fried egg for ₩1,000.", "シンプル・イズ・ベスト。みんなが知っているあの味を、カリッと焼き上げました。目玉焼き追加 +₩1,000。", "13,000"], ["땡초 부추전", "Spicy Chive Jeon", "青唐辛子とニラのチヂミ", "부추전에 청양고추를 더한 메뉴. 부추가 아주 가득가득 들어있어 건강해질 것 같은 맛.", "A generous chive pancake with Cheongyang chili peppers for a bright, spicy kick.", "たっぷりのニラに青陽唐辛子を加えたチヂミ。爽やかな辛みがアクセントです。", "14,000"]]], ["side", "SIDE MENU", [["계란라면", "Egg Ramen", "卵ラーメン", "산체스의 두번째 시그니처 메뉴. 계란찜과 라면의 콜라보.", "Sanchez’s second signature: a comforting marriage of steamed egg and ramen.", "Sanchezのもうひとつのシグネチャー。茶碗蒸しのような卵とラーメンを合わせた、ほっとする一品です。", "9,000"], ["사각사각 깐포도", "Chilled Peeled Grapes", "ひんやり皮なしぶどう", "추억의 봉봉 열매맛! 소주나 증류주와의 궁합이 좋은 달달구리 메뉴.", "Sweet, chilled peeled grapes with a nostalgic fruit-candy flavor; a lovely match for soju or spirits.", "懐かしいぶどうジュースのような甘さ。焼酎や蒸留酒と相性の良い、ひんやりデザートです。", "9,000"]]], ["makgeolli", "MAKGEOLLI", [["호랑이 막걸리", "Tiger Makgeolli", "虎マッコリ", "멸균위기인 ‘매화와 봄쌀’로 빚은 유기농 프리미엄 막걸리. 탄산이 적고 깔끔하며, 목넘김이 부드러운 막걸리.", "An organic premium makgeolli made with Maehwa and spring rice. Low in carbonation, clean and silky on the palate.", "「梅花と春米」で醸したオーガニック・プレミアムマッコリ。炭酸は控えめで、すっきりとなめらかな飲み口です。", "12,000"], ["대대포 막걸리", "Daedaepo Makgeolli", "テデポ・マッコリ", "전라남도 담양의 죽향도가 양조장. 벌꿀의 은은한 향과 유기농 쌀의 환상 콜라보. 목넘김이 부드럽고 적당히 달달한 막걸리.", "From Jukhyang Brewery in Damyang. Gentle honey notes meet organic rice in this smooth, pleasantly sweet makgeolli.", "全羅南道・潭陽の竹香醸造所のマッコリ。ほのかな蜂蜜の香りと有機米が調和した、なめらかで程よい甘さです。", "9,000"], ["느린마을 막걸리", "Neurinmaeul Makgeolli", "ヌリンマウル・マッコリ", "배상면주가에서 만든 아스파탐을 첨가하지 않은 막걸리. 배 향을 느낄 수 있으며 부드럽고 적당히 달달해 호불호가 없는 막걸리.", "Aspartame-free makgeolli with delicate pear aroma, soft texture and balanced sweetness.", "アスパルテーム不使用。ほのかな梨の香り、やわらかな口当たりと程よい甘さが特徴です。", "9,000"], ["선호 막걸리", "Seonho Makgeolli", "ソンホ・マッコリ", "밸런스가 아주 좋은 막걸리. 누구나 선호하는 막걸리. 많이 달지 않은 막걸리를 선호하는 분께 추천.", "A beautifully balanced, not-too-sweet makgeolli—an easy favorite for everyone.", "バランスに優れた、甘さ控えめのマッコリ。甘すぎるお酒が苦手な方にもおすすめです。", "7,000"], ["송명섭 막걸리", "Song Myeong-seop Makgeolli", "ソン・ミョンソプ・マッコリ", "막걸리계의 평양냉면. 무형문화재 송명섭옹께서 빚으신 막걸리. 우리 쌀로 만드는 누룩, 물 외에는 아무것도 첨가하지 않은 오리지널 막걸리. Super dry.", "A super-dry original makgeolli by master brewer Song Myeong-seop—nothing added but Korean rice, nuruk and water.", "名人ソン・ミョンソプ氏が醸す、韓国米・麹・水だけのオリジナルマッコリ。キレのある超辛口です。", "11,000"], ["공주 알밤 막걸리", "Gongju Chestnut Makgeolli", "公州アルバム（栗）マッコリ", "충남 공주의 알밤 막걸리. 맛과 향이 들어간 막걸리 중 꽤나 찰밥이 되는 달달구리 막걸리.", "A sweet chestnut makgeolli from Gongju, richly flavored and aromatic.", "忠清南道・公州産の栗マッコリ。風味豊かで、しっかりとした甘さを楽しめます。", "7,000"], ["고흥 유자 막걸리", "Goheung Yuja Makgeolli", "高興ユジャ（柚子）マッコリ", "유자의 고향 전라남도 고흥 출신. 상큼한 유자향이 매력적인 막걸리.", "A refreshing makgeolli from Goheung, the home of yuja, with an inviting citrus fragrance.", "柚子の名産地、全羅南道・高興のマッコリ。爽やかな柚子の香りが魅力です。", "9,000"]]], ["by-glass", "", [["산체스 하이볼", "Sanchez Highball", "サンチェス・ハイボール", "존 바 스카치 위스키 + 탄산수", "John Barr Scotch whisky + soda water.", "ジョン・バー・スコッチウイスキー + 炭酸水。", "7,000"], ["산체스의 밤", "Sanchez's Night", "サンチェスの夜", "매실향이 은은한 서울의 밤에 탄산수를 섞은 가벼운 칵테일", "A light, not-too-sweet cocktail of Seoul's Night and soda.", "「ソウルの夜」に炭酸水を合わせた甘さ控えめのカクテル。", "7,000"], ["오차와리", "Ocha-wari", "お茶割り", "명인 안동소주에 옥수수 수염차를 믹스 한 한국식 오차와리", "A Korean-style ocha-wari of Andong Soju and corn silk tea.", "名人安東焼酎ととうもろこしのひげ茶を合わせた韓国式お茶割り。", "7,000"]]], ["spirits", "TRADITIONAL SPIRITS", [["오메기술 13도", "Omegi Sul 13%", "オメギ酒 13度", "제주도의 천연 암반수로 빚은 약주. 은은한 단맛과 고소하면서 부드러운 산미.", "A refined rice wine made with Jeju’s natural bedrock water; gently sweet with mellow, savory acidity.", "済州島の天然岩盤水で醸した薬酒。ほのかな甘みと香ばしくやわらかな酸味が特徴です。", "15,000"], ["명인 안동소주 22도", "Master Andong Soju 22%", "名人 安東焼酎 22度", "국내산 쌀과 안동의 천연 암반수로 빚은 22도 안동소주. 부드럽고 깔끔한 곡물 풍미.", "A 22% Andong soju made with Korean rice and natural bedrock water. Smooth and clean.", "韓国産米と安東の天然岩盤水で造る22度の安東焼酎。なめらかでクリアな味わい。", "13,000"], ["추사 백 25도", "Chusa Baek 25%", "秋史 白 25度", "추사 김정희 선생의 고향인 예산의 사과로 만든 사과 증류주. 천천히 음미하며 마시기 좋은 술.", "An apple spirit made in Yesan, best savored slowly.", "秋史・金正喜の故郷、礼山のりんごで造った蒸留酒。ゆっくりと味わいたい一杯です。", "27,000"], ["문경바람 백자 25도", "Mungyeong Baram Baekja 25%", "聞慶バラム 白磁 25度", "문경 도자기에서 숙성한 증류주. 달달한 사과의 향을 품고 있지만 인위적인 단맛이 없어 깔끔하게 마시기 좋은 술.", "A spirit matured in Mungyeong pottery. Sweet apple aromas without artificial sweetness make for a clean finish.", "聞慶の陶器で熟成させた蒸留酒。甘いりんごの香りを持ちながら人工的な甘さはなく、すっきりとした味わいです。", "33,000"], ["만월 24도", "Manwol 24%", "満月 24度", "경북 예천에서 재배한 복분자로 만든 증류주. 맑고 투명한 빛이 예쁘고, 청량하고 뒷맛이 깔끔함.", "A distilled bokbunja (black raspberry) spirit: crystal clear, refreshing and clean on the finish.", "慶尚北道・醴泉産の覆盆子（ポップンジャ）で造った蒸留酒。透明感があり、爽やかで後味もすっきりです。", "26,000"], ["서울의 밤 25도", "Seoul's Night 25%", "ソウルの夜 25度", "은은하게 올라오는 매실의 향을 느낄 수 있는 전통 증류주. 토닉워터와 함께 마시기 좋은 술.", "A traditional spirit with gentle plum notes, especially good with tonic water.", "ほのかな梅の香りが楽しめる伝統蒸留酒。トニックウォーターと合わせるのがおすすめです。", "15,000"]]], ["other-alcohol", "", [["처음처럼", "Chum-Churum Soju", "チョウムチョロム 焼酎", "", "", "", "5,000"], ["참이슬", "Chamisul Soju", "チャミスル 焼酎", "", "", "", "5,000"], ["카스", "Cass Beer", "CASS ビール", "", "", "", "6,000"]]], ["drinks", "DRINKS", [["클럽소다", "Club Soda", "クラブソーダ", "", "", "", "3,000"], ["옥수수 수염차", "Corn Silk Tea", "とうもろこしのひげ茶", "", "", "", "3,000"], ["토닉워터", "Tonic Water", "トニックウォーター", "", "", "", "3,000"], ["콜라", "Coke", "コーラ", "", "", "", "3,000"], ["스프라이트", "Sprite", "スプライト", "", "", "", "3,000"]]]];
-
-const COPY = {
+const M = [
+  ["jeon", "안주", "Snacks", "おつまみ", [
+    ["미국 감자전", "American Potato Jeon", "アメリカンじゃがいもチヂミ", "산체스 막걸리의 시그니처 메뉴. 스위스의 대표적 가정식 '뢰스티'에서 착안한 요리. 얇게 채썬 감자에 베이컨, 새우 등을 같이 버무려 부쳐낸 감자전.", "Sanchez's signature. Inspired by Swiss rösti: finely shredded potato, bacon and shrimp pan-fried until crisp.", "Sanchezのシグネチャー。スイスの家庭料理ロシュティから着想を得た、細切りじゃがいも、ベーコン、えびを香ばしく焼いたチヂミです。", "23,000"],
+    ["바지락 술찜", "Clam Sake Stew", "あさりの酒蒸し", "유럽의 바지락 술찜과 일본의 '아사리노 사카무시' 그 중간쯤 있는 요리. 바지락 육수에 청주의 부드러움과 청양고추의 칼칼함을 더한 국물안주.", "Somewhere between European clams in wine and Japanese asari no sakamushi, with clam broth, Korean rice wine and a chili kick.", "ヨーロッパの貝の酒蒸しと日本のあさりの酒蒸しの中間のような一品。貝のだしに清酒のまろやかさと青唐辛子の辛みを加えました。", "21,000"],
+    ["부추 꼬꼬전", "Chicken & Chive Jeon", "鶏肉とニラのチヂミ", "갈비양념에 재운 닭다리살과 피를 맑게 해주는 부추의 만남. 색다른 전이 먹어보고 싶다면 추천.", "Marinated chicken thigh and generous chives come together in this distinctive jeon.", "カルビだれに漬けた鶏もも肉とたっぷりのニラのチヂミ。いつもと違うチヂミを試したい方におすすめです。", "18,000"],
+    ["김치전", "Kimchi Jeon", "キムチチヂミ", "Simple is the best. 다 아는 그 맛이지만 바삭하니 맛있음.", "Simple is best: the familiar, irresistible crisp kimchi pancake.", "シンプル・イズ・ベスト。みんなが知っているあの味を、カリッと焼き上げました。", "15,000"],
+    ["계란후라이", "Fried Egg", "目玉焼き", "바삭한 전에 곁들이기 좋은 계란후라이.", "A fried egg to enjoy alongside your jeon.", "チヂミに添えて楽しむ目玉焼き。", "1,000"],
+    ["땡초 부추전", "Spicy Chive Jeon", "青唐辛子とニラのチヂミ", "부추전에 청양고추를 더한 메뉴. 부추가 아주 가득가득 들어있어 건강해질 것 같은 맛.", "A generous chive pancake with Cheongyang chili peppers for a bright, spicy kick.", "たっぷりのニラに青陽唐辛子を加えたチヂミ。爽やかな辛みがアクセントです。", "15,000"],
+  ]],
+  ["side", "사이드 메뉴", "Sides", "サイドメニュー", [
+    ["계란라면", "Egg Ramen", "卵ラーメン", "산체스의 두번째 시그니처 메뉴. 계란찜과 라면의 콜라보.", "Sanchez's second signature: a comforting marriage of steamed egg and ramen.", "Sanchezのもうひとつのシグネチャー。茶碗蒸しのような卵とラーメンを合わせた、ほっとする一品です。", "9,000"],
+    ["사각사각 깐포도", "Chilled Peeled Grapes", "ひんやり皮なしぶどう", "추억의 봉봉 열매맛! 소주나 증류주와의 궁합이 좋은 달달구리 메뉴.", "Sweet, chilled peeled grapes with a nostalgic fruit-candy flavor; a lovely match for soju or spirits.", "懐かしいぶどうジュースのような甘さ。焼酎や蒸留酒と相性の良い、ひんやりデザートです。", "9,000"],
+  ]],
+  ["makgeolli", "막걸리", "Makgeolli", "マッコリ", [
+    ["호랑이 막걸리", "Tiger Makgeolli", "虎マッコリ", "멸균위기인 '매화와 봄쌀'로 빚은 유기농 프리미엄 막걸리. 탄산이 적고 깔끔하며, 목넘김이 부드러운 막걸리.", "An organic premium makgeolli made with Maehwa and spring rice. Low in carbonation, clean and silky on the palate.", "「梅花と春米」で醸したオーガニック・プレミアムマッコリ。炭酸は控えめで、すっきりとなめらかな飲み口です。", "12,000"],
+    ["대대포 막걸리", "Daedaepo Makgeolli", "テデポ・マッコリ", "전라남도 담양의 죽향도가 양조장. 벌꿀의 은은한 향과 유기농 쌀의 환상 콜라보. 목넘김이 부드럽고 적당히 달달한 막걸리.", "From Jukhyang Brewery in Damyang. Gentle honey notes meet organic rice in this smooth, pleasantly sweet makgeolli.", "全羅南道・潭陽の竹香醸造所のマッコリ。ほのかな蜂蜜の香りと有機米が調和した、なめらかで程よい甘さです。", "9,000"],
+    ["느린마을 막걸리", "Neurinmaeul Makgeolli", "ヌリンマウル・マッコリ", "배상면주가에서 만든 아스파탐을 첨가하지 않은 막걸리. 배 향을 느낄 수 있으며 부드럽고 적당히 달달해 호불호가 없는 막걸리.", "Aspartame-free makgeolli with delicate pear aroma, soft texture and balanced sweetness.", "アスパルテーム不使用。ほのかな梨の香り、やわらかな口当たりと程よい甘さが特徴です。", "9,000"],
+    ["선호 막걸리", "Seonho Makgeolli", "ソンホ・マッコリ", "밸런스가 아주 좋은 막걸리. 누구나 선호하는 막걸리. 많이 달지 않은 막걸리를 선호하는 분께 추천.", "A beautifully balanced, not-too-sweet makgeolli—an easy favorite for everyone.", "バランスに優れた、甘さ控えめのマッコリ。甘すぎるお酒が苦手な方にもおすすめです。", "7,000"],
+    ["송명섭 막걸리", "Song Myeong-seop Makgeolli", "ソン・ミョンソプ・マッコリ", "막걸리계의 평양냉면. 무형문화재 송명섭옹께서 빚으신 막걸리. 우리 쌀로 만드는 누룩, 물 외에는 아무것도 첨가하지 않은 오리지널 막걸리. Super dry.", "A super-dry original makgeolli by master brewer Song Myeong-seop—nothing added but Korean rice, nuruk and water.", "名人ソン・ミョンソプ氏が醸す、韓国米・麹・水だけのオリジナルマッコリ。キレのある超辛口です。", "11,000"],
+    ["공주 알밤 막걸리", "Gongju Chestnut Makgeolli", "公州アルバム（栗）マッコリ", "충남 공주의 알밤 막걸리. 맛과 향이 들어간 막걸리 중 꽤나 찰밥이 되는 달달구리 막걸리.", "A sweet chestnut makgeolli from Gongju, richly flavored and aromatic.", "忠清南道・公州産の栗マッコリ。風味豊かで、しっかりとした甘さを楽しめます。", "7,000"],
+    ["고흥 유자 막걸리", "Goheung Yuja Makgeolli", "高興ユジャ（柚子）マッコリ", "유자의 고향 전라남도 고흥 출신. 상큼한 유자향이 매력적인 막걸리.", "A refreshing makgeolli from Goheung, the home of yuja, with an inviting citrus fragrance.", "柚子の名産地、全羅南道・高興のマッコリ。爽やかな柚子の香りが魅力です。", "9,000"],
+  ]],
+  ["by-glass", "잔술", "By the Glass", "グラスメニュー", [
+    ["산체스 하이볼", "Sanchez Highball", "サンチェス・ハイボール", "존 바 스카치 위스키 + 탄산수", "John Barr Scotch whisky + soda water.", "ジョン・バー・スコッチウイスキー + 炭酸水。", "7,000"],
+    ["산체스의 밤", "Sanchez's Night", "サンチェスの夜", "매실향이 은은한 서울의 밤에 탄산수를 섞어 달지않고 가볍게 마실 수 있는 칵테일", "A light, not-too-sweet cocktail of plum-scented Seoul's Night and soda water.", "梅の香りが穏やかな「ソウルの夜」に炭酸水を合わせた、甘さ控えめで軽やかなカクテルです。", "7,000"],
+    ["오차와리", "Ocha-wari", "お茶割り", "명인 안동소주에 옥수수 수염차를 믹스 한 한국식 오차와리", "A Korean-style ocha-wari of Master Andong Soju and corn silk tea.", "名人安東焼酎にとうもろこしのひげ茶を合わせた、韓国式お茶割りです。", "7,000"],
+  ]],
+  ["spirits", "전통주", "Traditional Spirits", "韓国伝統酒", [
+    ["오메기술 13도", "Omegi Sul 13%", "オメギ酒 13度", "제주도의 천연 암반수로 빚은 약주. 은은한 단맛과 고소하면서 부드러운 산미.", "A refined rice wine made with Jeju's natural bedrock water; gently sweet with mellow, savory acidity.", "済州島の天然岩盤水で醸した薬酒。ほのかな甘みと香ばしくやわらかな酸味が特徴です。", "15,000"],
+    ["명인 안동소주 22도", "Master Andong Soju 22%", "名人 安東焼酎 22度", "국내산 쌀과 안동의 천연 암반수로 빚은 22도 안동소주. 부담 없이 즐기기 좋은 부드럽고 깔끔한 곡물 풍미.", "A 22% Andong soju made with Korean rice and natural bedrock water from Andong. Smooth, clean and gently grain-forward.", "韓国産米と安東の天然岩盤水で造る22度の安東焼酎。なめらかでクリア、ほのかな米の風味が楽しめます。", "13,000"],
+    ["추사 백 25도", "Chusa Baek 25%", "秋史 白 25度", "추사 김정희 선생의 고향인 예산의 사과로 만든 사과 증류주. 천천히 음미하며 마시기 좋은 술.", "An apple spirit made in Yesan, best savored slowly.", "秋史・金正喜の故郷、礼山のりんごで造った蒸留酒。ゆっくりと味わいたい一杯です。", "27,000"],
+    ["문경바람 백자 25도", "Mungyeong Baram Baekja 25%", "聞慶バラム 白磁 25度", "문경 도자기에서 숙성한 증류주. 달달한 사과의 향을 품고 있지만 인위적인 단맛이 없어 깔끔하게 마시기 좋은 술.", "A spirit matured in Mungyeong pottery. Sweet apple aromas without artificial sweetness make for a clean finish.", "聞慶の陶器で熟成させた蒸留酒。甘いりんごの香りを持ちながら人工的な甘さはなく、すっきりとした味わいです。", "33,000"],
+    ["만월 24도", "Manwol 24%", "満月 24度", "경북 예천에서 재배한 복분자로 만든 증류주. 맑고 투명한 빛이 예쁘고, 청량하고 뒷맛이 깔끔함.", "A distilled bokbunja (black raspberry) spirit: crystal clear, refreshing and clean on the finish.", "慶尚北道・醴泉産の覆盆子（ポップンジャ）で造った蒸留酒。透明感があり、爽やかで後味もすっきりです。", "26,000"],
+    ["서울의 밤 25도", "Seoul's Night 25%", "ソウルの夜 25度", "은은하게 올라오는 매실의 향을 느낄 수 있는 전통 증류주. 토닉워터와 함께 마시기 좋은 술.", "A traditional spirit with gentle plum notes, especially good with tonic water.", "ほのかな梅の香りが楽しめる伝統蒸留酒。トニックウォーターと合わせるのがおすすめです。", "15,000"],
+  ]],
+  ["other-alcohol", "기타 주류", "Other Alcohol", "その他のお酒", [
+    ["처음처럼", "Chum-Churum Soju", "チョウムチョロム 焼酎", "", "", "", "5,000"],
+    ["참이슬", "Chamisul Soju", "チャミスル 焼酎", "", "", "", "5,000"],
+    ["카스", "Cass Beer", "CASS ビール", "", "", "", "6,000"],
+  ]],
+  ["drinks", "음료", "Drinks", "ドリンク", [
+    ["클럽소다", "Club Soda", "クラブソーダ", "", "", "", "3,000"],
+    ["옥수수 수염차", "Corn Silk Tea", "とうもろこしのひげ茶", "", "", "", "3,000"],
+    ["토닉워터", "Tonic Water", "トニックウォーター", "", "", "", "3,000"],
+    ["콜라", "Coke", "コーラ", "", "", "", "3,000"],
+    ["스프라이트", "Sprite", "スプライト", "", "", "", "3,000"],
+  ]],
+]
+const copy = {
   ko: {
     word: "막걸리",
+    tag: "좋은 술과 맛있는 전, 편안한 밤",
+    intro: "산체스 막걸리의 전통주와 안주를 소개합니다.",
+    foot: "안구동, 서울 · 알레르기 정보는 직원에게 문의해 주세요",
     tabs: ["안주", "사이드 메뉴", "막걸리", "잔술", "전통주", "기타 주류", "음료"],
     notice: "이용 안내",
     lines: [
       "<strong>주문</strong>은 바에 와서 해주세요.",
       "화장실은 <strong>1층</strong>에 있습니다.<br><strong>비밀번호 : 1004*</strong>",
-      '<button type="button" class="wifi-link" data-wifi>Wi-Fi 연결</button>',
+      '<button class="wifi-link" data-wifi>Wi-Fi 연결</button>',
       "이용시간은 <strong>2시간</strong>입니다.",
       "물은 셀프입니다. 냉장고에 있어요",
     ],
@@ -446,12 +219,15 @@ const COPY = {
   },
   en: {
     word: "MAKGEOLLI",
+    tag: "Good drinks, good food, an easy night.",
+    intro: "A selection of Korean drinks and food at Sanchez Makgeolli.",
+    foot: "An-guk, Seoul · Please ask our staff for allergen information",
     tabs: ["Snacks", "Sides", "Makgeolli", "By the Glass", "Traditional Spirits", "Other Alcohol", "Drinks"],
     notice: "Welcome",
     lines: [
       "Please place your <strong>order</strong> at the bar.",
       "The restroom is on the <strong>1st floor</strong>.<br><strong>Passcode: 1004*</strong>",
-      '<button type="button" class="wifi-link" data-wifi>Connect to Wi-Fi</button>',
+      '<button class="wifi-link" data-wifi>Connect to Wi-Fi</button>',
       "Table time: <strong>2 hours</strong>",
       "Water is self-service. It is in the refrigerator.",
     ],
@@ -460,197 +236,70 @@ const COPY = {
   },
   ja: {
     word: "マッコリ",
+    tag: "良いお酒とおいしいチヂミ、心地よい夜を。",
+    intro: "Sanchez 막걸리의 韓国 전통酒とおつまみをご紹介します。",
+    foot: "安国동, ソウル · アレルギーに関してはスタッフまでお尋ねください",
     tabs: ["おつまみ", "サイドメニュー", "マッコリ", "グラスメニュー", "韓国伝統酒", "その他のお酒", "ドリンク"],
     notice: "ご利用案内",
     lines: [
       "<strong>ご注文</strong>はバーにてお願いいたします。",
       "お手洗いは<strong>1階</strong>です。<br><strong>暗証番号：1004*</strong>",
-      '<button type="button" class="wifi-link" data-wifi>Wi-Fi に接続</button>',
+      '<button class="wifi-link" data-wifi>Wi-Fi に接続</button>',
       "ご利用時間は<strong>2時間</strong>です。",
       "お水はセルフサービスです。冷蔵庫にあります。",
     ],
     enter: "メニューを見る",
     wifi: ["Wi-Fi に接続", "カメラでQRコードを読み取って接続してください。", "ご利用案内に戻る"],
   },
-};
-
-const LANGS = [
-  { code: "ko", label: "🇰🇷 한국어" },
-  { code: "en", label: "🇺🇸 English" },
-  { code: "ja", label: "🇯🇵 日本語" },
-];
-
-const LANG_INDEX = { ko: [0, 3], en: [1, 4], ja: [2, 5] };
-const CATEGORY_IDS = ["jeon", "side", "makgeolli", "by-glass", "spirits", "other-alcohol", "drinks"];
-const HOME_ICON =
-  '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7"></path><path d="M5 9.5V21h14V9.5"></path><path d="M9 21v-6h6v6"></path></svg>';
-const INSTAGRAM_ICON =
-  '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.7" r="1"></circle></svg>';
-
-const $ = (id) => document.getElementById(id);
-
-function escapeHtml(value) {
-  return String(value ?? "").replace(/[&<>"']/g, (char) => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;",
-  })[char]);
 }
-
-function findCategory(id) {
-  return MENU_DATA.find((category) => category[0] === id);
+const LANGS=["ko","en","ja"],LABEL={ko:"한국어",en:"English",ja:"日本語"},IDX={ko:[0,3],en:[1,4],ja:[2,5]},ROMAN=["I","II","III","IV","V","VI","VII"];
+let lang=localStorage.getItem("sanchez-language")||"ko";
+const $=id=>document.getElementById(id);
+const langs=$("langs"),noticeLang=$("notice-lang"),chips=$("chips"),sections=$("sections"),notice=$("notice"),noticeTitle=$("notice-title"),noticeLines=$("notice-lines"),noticeEnter=$("notice-enter"),back=$("back"),wifi=$("wifi"),wifiTitle=$("wifi-title"),wifiCopy=$("wifi-copy"),wifiNote=$("wifi-note"),searchInput=$("search"),noResults=$("no-results");
+function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+let observer=null;
+function initSpy(){
+  if(observer)observer.disconnect();
+  const links={};chips.querySelectorAll("a").forEach(a=>links[a.dataset.id]=a);
+  const setActive=id=>{chips.querySelectorAll("a").forEach(a=>{const on=a.dataset.id===id;a.classList.toggle("active",on);a.setAttribute("aria-current",on?"true":"false");});
+    const el=links[id];if(el&&(el.getBoundingClientRect().left<chips.getBoundingClientRect().left||el.getBoundingClientRect().right>chips.getBoundingClientRect().right))el.scrollIntoView({block:"nearest",inline:"center",behavior:"smooth"});};
+  observer=new IntersectionObserver(es=>{const v=es.filter(e=>e.isIntersecting).sort((a,b)=>a.intersectionRect.top-b.intersectionRect.top)[0];if(v)setActive(v.target.id);},{rootMargin:"-70px 0px -65% 0px",threshold:.01});
+  document.querySelectorAll(".section").forEach(s=>observer.observe(s));setActive(M[0][0]);
 }
-
-const state = {
-  lang: "ko",
-  activeCategory: "jeon",
-};
-
-const els = {
-  tabs: $("tabs"),
-  menu: $("menu"),
-  notice: $("notice"),
-  noticeLanguage: $("notice-language"),
-  noticeTitle: $("notice-title"),
-  noticeCopy: $("notice-copy"),
-  enter: $("enter"),
-  wifiPanel: $("wifi-panel"),
-  wifiHome: $("wifi-home"),
-  wifiTitle: $("wifi-title"),
-  wifiCopy: $("wifi-copy"),
-  wifiNote: $("wifi-note"),
-  backToNotice: $("back-to-notice"),
-};
-
-function renderLanguageButtons() {
-  els.noticeLanguage.innerHTML = LANGS.map(
-    ({ code, label }) =>
-      `<button type="button" data-lang="${code}" class="${code === state.lang ? "active" : ""}" aria-pressed="${code === state.lang}">${label}</button>`
-  ).join("");
+function applySearch(){
+  const q=searchInput.value.trim().toLowerCase();let shown=0;
+  document.querySelectorAll(".item").forEach(it=>{const hit=!q||it.textContent.toLowerCase().includes(q);it.classList.toggle("hidden-item",!hit);if(hit)shown++;});
+  document.querySelectorAll(".section").forEach(s=>s.classList.toggle("empty",!s.querySelector(".item:not(.hidden-item)")));
+  noResults.style.display=q&&!shown?"":"none";
+  if(q&&!shown)noResults.textContent=`No items match “${searchInput.value.trim()}”.`;
 }
-
-function renderNotice() {
-  const copy = COPY[state.lang];
-  document.documentElement.lang = state.lang;
-  renderLanguageButtons();
-  els.noticeTitle.textContent = copy.notice;
-  els.noticeCopy.innerHTML = copy.lines.map((line) => `<p>${line}</p>`).join("");
-  els.enter.textContent = copy.enter;
-  els.wifiTitle.textContent = copy.wifi[0];
-  els.wifiCopy.textContent = copy.wifi[1];
-  els.wifiNote.innerHTML = `<button type="button" class="wifi-return">${copy.wifi[2]}</button>`;
+searchInput.addEventListener("input",applySearch);
+$("search-clear").addEventListener("click",()=>{searchInput.value="";applySearch();searchInput.focus();});
+function isSignature(desc){return /시그니처|signature|シグネチャー/i.test(desc||"");}
+function render(){
+  const t=copy[lang],x=IDX[lang];document.documentElement.lang=lang;
+  $("wordmark").textContent=t.word;$("tagline").textContent=t.tag;$("intro").textContent=t.intro;$("foot").textContent=t.foot;
+  const lh=LANGS.map(l=>`<button data-lang="${l}" aria-pressed="${l===lang}" class="${l===lang?"active":""}">${LABEL[l]}</button>`).join("");
+  langs.innerHTML=lh;noticeLang.innerHTML=lh;
+  noticeTitle.textContent=t.notice;
+  noticeLines.innerHTML=t.lines.map((l,i)=>{
+    const label=["Order","Restroom","Wi-Fi","Time","Water"][i]||"";
+    return `<div><b>${label}</b>${l}</div>`;}).join("");
+  noticeEnter.textContent=t.enter;
+  wifiTitle.textContent=t.wifi[0];wifiCopy.textContent=t.wifi[1];wifiNote.textContent=t.wifi[2];
+  chips.innerHTML=M.map((c,i)=>`<a href="#${c[0]}" data-id="${c[0]}">${t.tabs[i]}</a>`).join("");
+  sections.innerHTML=M.map((c,i)=>`<section class="section" id="${c[0]}" aria-label="${t.tabs[i]}"><div class="section-head"><span class="roman">${ROMAN[i]}</span><h2>${t.tabs[i]}</h2><span class="count">${c[4].length} items</span></div>${c[4].map(item=>`<article class="item"><div class="item-head"><span class="name">${esc(item[x[0]])}${isSignature(item[x[1]])?'<span class="badge">Signature</span>':''}</span><span class="price">₩${item[6]}</span></div>${item[x[1]]?`<p class="desc">${esc(item[x[1]])}</p>`:""}</article>`).join("")}</section>`).join("");
+  searchInput.value="";applySearch();initSpy();
 }
-
-function renderMenu() {
-  const copy = COPY[state.lang];
-  const [nameIndex, descIndex] = LANG_INDEX[state.lang];
-
-  els.tabs.innerHTML = MENU_DATA.map(
-    (category, index) =>
-      `<a href="#${category[0]}" data-id="${category[0]}" class="${category[0] === state.activeCategory ? "active" : ""}">${copy.tabs[index]}</a>`
-  ).join("");
-
-  els.menu.innerHTML = MENU_DATA.map((category, index) => {
-    const items = category[2]
-      .map((item) => {
-        const description = item[descIndex];
-        return `<article class="item">
-          <div class="top">
-            <span>${escapeHtml(item[nameIndex])}</span>
-            <span class="price">${item[6]}</span>
-          </div>
-          ${description ? `<p>${escapeHtml(description)}</p>` : ""}
-        </article>`;
-      })
-      .join("");
-
-    return `<section class="section ${category[0] === state.activeCategory ? "active" : ""}" id="${category[0]}">
-      <h2>${copy.tabs[index]}<span class="label">PRICE</span></h2>
-      ${items}
-    </section>`;
-  }).join("");
-}
-
-function render() {
-  renderNotice();
-  renderMenu();
-}
-
-function setActiveCategory(id) {
-  state.activeCategory = id;
-  renderMenu();
-  window.scrollTo({ top: 0, behavior: "instant" });
-}
-
-function setLanguage(lang) {
-  state.lang = lang;
-  render();
-}
-
-function openWifiPanel() {
-  els.wifiPanel.hidden = false;
-}
-
-function closeWifiPanel() {
-  els.wifiPanel.hidden = true;
-}
-
-function openMenu() {
-  els.backToNotice.innerHTML = HOME_ICON;
-  els.notice.classList.add("closed");
-  els.backToNotice.hidden = false;
-  document.body.classList.remove("notice-open");
-  window.scrollTo({ top: 0, behavior: "instant" });
-}
-
-function openNotice() {
-  els.notice.classList.remove("closed");
-  els.backToNotice.hidden = true;
-  document.body.classList.add("notice-open");
-  window.scrollTo({ top: 0, behavior: "instant" });
-}
-
-document.addEventListener("click", (event) => {
-  const langButton = event.target.closest("[data-lang]");
-  if (langButton) {
-    setLanguage(langButton.dataset.lang);
-    return;
-  }
-
-  if (event.target.closest("[data-wifi]")) {
-    openWifiPanel();
-    return;
-  }
-
-  if (event.target.closest(".wifi-return")) {
-    closeWifiPanel();
-    return;
-  }
-
-  const tabLink = event.target.closest(".tabs a");
-  if (tabLink) {
-    event.preventDefault();
-    setActiveCategory(tabLink.dataset.id);
-  }
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-lang]");if(b){lang=b.dataset.lang;localStorage.setItem("sanchez-language",lang);render();return;}
+  if(e.target.closest("[data-wifi]")){wifi.showModal();return;}
 });
-
-els.wifiHome.addEventListener("click", closeWifiPanel);
-els.enter.addEventListener("click", openMenu);
-els.backToNotice.addEventListener("click", openNotice);
-
-const instagramLink = document.createElement("a");
-instagramLink.id = "instagram-link";
-instagramLink.href = "https://www.instagram.com/sanchez_makgeolli/";
-instagramLink.target = "_blank";
-instagramLink.rel = "noopener noreferrer";
-instagramLink.setAttribute("aria-label", "Sanchez 막걸리 Instagram");
-instagramLink.innerHTML = INSTAGRAM_ICON;
-els.notice.querySelector(".notice-card").append(instagramLink);
-
-render();
-document.body.classList.add("notice-open");
+$("wifi-close").addEventListener("click",()=>wifi.close());
+noticeEnter.addEventListener("click",()=>{notice.classList.add("hidden");back.hidden=false;window.scrollTo({top:0,behavior:"instant"});});
+back.addEventListener("click",()=>{notice.classList.remove("hidden");back.hidden=true;window.scrollTo({top:0,behavior:"smooth"});});
+const ig=document.createElement("a");ig.className="instagram";ig.href="https://www.instagram.com/sanchez_makgeolli/";ig.target="_blank";ig.rel="noopener noreferrer";ig.setAttribute("aria-label","Instagram");ig.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg>';document.body.appendChild(ig);
+render();noticeEnter.focus();
 </script>
 </body>
 </html>
