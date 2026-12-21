@@ -91,7 +91,9 @@ main {
 .section {
   padding-top: 22px;
   scroll-margin-top: 0;
+  display: none;
 }
+.section.active { display: block; }
 .section:first-child { padding-top: 6px; }
 @media (min-width: 680px) {
   .section { padding-top: 26px; }
@@ -482,8 +484,7 @@ function findCategory(id) {
 
 const state = {
   lang: "ko",
-  pendingCategory: null,
-  categoryClickTimer: null,
+  activeCategory: "jeon",
 };
 
 const els = {
@@ -527,7 +528,7 @@ function renderMenu() {
 
   els.tabs.innerHTML = MENU_DATA.map(
     (category, index) =>
-      `<a href="#${category[0]}" data-id="${category[0]}">${copy.tabs[index]}</a>`
+      `<a href="#${category[0]}" data-id="${category[0]}" class="${category[0] === state.activeCategory ? "active" : ""}">${copy.tabs[index]}</a>`
   ).join("");
 
   els.menu.innerHTML = MENU_DATA.map((category, index) => {
@@ -544,13 +545,11 @@ function renderMenu() {
       })
       .join("");
 
-    return `<section class="section" id="${category[0]}">
+    return `<section class="section ${category[0] === state.activeCategory ? "active" : ""}" id="${category[0]}">
       <h2>${copy.tabs[index]}<span class="label">PRICE</span></h2>
       ${items}
     </section>`;
   }).join("");
-
-  updateActiveTab();
 }
 
 function render() {
@@ -558,32 +557,14 @@ function render() {
   renderMenu();
 }
 
-function updateActiveTab() {
-  const guide = els.tabs.getBoundingClientRect().bottom + 12;
-  let active = state.pendingCategory || CATEGORY_IDS[0];
-
-  if (!state.pendingCategory) {
-    for (const id of CATEGORY_IDS) {
-      const heading = document.querySelector(`#${id} h2`);
-      if (heading && heading.getBoundingClientRect().top <= guide + 2) {
-        active = id;
-      }
-    }
-  }
-
-  els.tabs.querySelectorAll("a").forEach((link) => {
-    link.classList.toggle("active", link.dataset.id === active);
-  });
-}
-
-function updateFloatingTabs() {
-  els.tabs.classList.toggle("floating", window.scrollY > 250);
+function setActiveCategory(id) {
+  state.activeCategory = id;
+  renderMenu();
+  window.scrollTo({ top: 0, behavior: "instant" });
 }
 
 function setLanguage(lang) {
   state.lang = lang;
-  state.pendingCategory = null;
-  clearTimeout(state.categoryClickTimer);
   render();
 }
 
@@ -600,37 +581,12 @@ function openMenu() {
   els.notice.classList.add("closed");
   els.backToNotice.hidden = false;
   window.scrollTo({ top: 0, behavior: "instant" });
-  updateActiveTab();
 }
 
 function openNotice() {
   els.notice.classList.remove("closed");
   els.backToNotice.hidden = true;
   window.scrollTo({ top: 0, behavior: "smooth" });
-}
-
-function scrollToCategory(id) {
-  state.pendingCategory = id;
-  updateActiveTab();
-
-  clearTimeout(state.categoryClickTimer);
-  const heading = document.querySelector(`#${id} h2`);
-  if (!heading) return;
-
-  const alignHeading = () => {
-    const delta =
-      heading.getBoundingClientRect().top - els.tabs.getBoundingClientRect().bottom - 12;
-    window.scrollTo({
-      top: Math.max(0, window.scrollY + delta),
-      behavior: "instant",
-    });
-  };
-
-  alignHeading();
-  requestAnimationFrame(alignHeading);
-  state.categoryClickTimer = setTimeout(() => {
-    state.pendingCategory = null;
-  }, 500);
 }
 
 document.addEventListener("click", (event) => {
@@ -653,17 +609,13 @@ document.addEventListener("click", (event) => {
   const tabLink = event.target.closest(".tabs a");
   if (tabLink) {
     event.preventDefault();
-    scrollToCategory(tabLink.dataset.id);
+    setActiveCategory(tabLink.dataset.id);
   }
 });
 
 els.wifiHome.addEventListener("click", closeWifiPanel);
 els.enter.addEventListener("click", openMenu);
 els.backToNotice.addEventListener("click", openNotice);
-window.addEventListener("scroll", () => {
-  updateFloatingTabs();
-  updateActiveTab();
-}, { passive: true });
 
 const instagramLink = document.createElement("a");
 instagramLink.id = "instagram-link";
