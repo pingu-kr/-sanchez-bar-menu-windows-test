@@ -171,7 +171,7 @@ main {
   inset: 0;
   z-index: 30;
   display: grid;
-  place-items: center;
+  place-items: end center;
   background: linear-gradient(rgba(7, 21, 29, 0.03), rgba(7, 21, 29, 0.31)),
     url("assets/sanchez-notice-beach-bar-portrait.png") center -58px / cover no-repeat;
 }
@@ -183,13 +183,12 @@ body.notice-open {
 .notice-card {
   position: relative;
   width: min(100%, 560px);
-  min-height: 100dvh;
+  min-height: 390px;
   display: flex;
   flex-direction: column;
-  justify-content: center;
   padding: 26px 24px 30px;
-  border-radius: 0;
-  background: linear-gradient(rgba(8, 36, 46, 0.82), rgba(8, 36, 46, 0.72));
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  background: linear-gradient(rgba(8, 36, 46, 0.88), rgba(8, 36, 46, 0.78));
   color: var(--cream);
   text-align: center;
 }
