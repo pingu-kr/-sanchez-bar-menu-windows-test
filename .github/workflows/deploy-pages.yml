@@ -10,6 +10,9 @@ permissions:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: https://pingu-kr.github.io/-sanchez-bar-menu-windows-test/
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
