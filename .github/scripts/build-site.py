@@ -48,7 +48,13 @@ for name in ('index.html','app.js','menu.js','style.css','sanchez.svg','tiger.we
     shutil.copyfile(root/'v4'/name,out/'v4'/name)
 shutil.copyfile(out/'v3'/'assets'/'IMG_1542.jpg',out/'v4'/'assets'/'IMG_1542.jpg')
 (out/'compare').mkdir()
-shutil.copyfile(root/'compare'/'index.html',out/'compare'/'index.html')
+# Give each embedded preview a versioned URL so an older iframe can't linger.
+import os
+revision = os.environ.get('GITHUB_SHA','local')[:12]
+comparison = (root/'compare'/'index.html').read_text(encoding='utf-8')
+for name in ('v3','v4','v5'):
+    comparison = comparison.replace(f'src="../{name}/"',f'src="../{name}/?rev={revision}"')
+(out/'compare'/'index.html').write_text(comparison,encoding='utf-8')
 # The new design uses the same vetted artwork, translations, prices and test QR.
 shutil.copytree(out/'v4', out/'v5')
 for name in ('index.html','app.js','style.css'):
