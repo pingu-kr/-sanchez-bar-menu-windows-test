@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>산체스 · V3 / V4</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#18191d;color:white;height:100vh;height:100dvh;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top);font:14px system-ui}
+nav{display:flex;align-items:center;padding:4px max(8px,env(safe-area-inset-left),env(safe-area-inset-right));gap:4px}
+button,a{font:inherit;font-weight:600;color:#ddd;min-height:44px;display:grid;place-items:center;cursor:pointer;border:0;background:none;border-radius:6px;text-decoration:none}
+button{flex:1}a{padding:0 11px}button[aria-pressed=true]{background:#fff5dc;color:#16244c}
+main{position:relative;flex:1}iframe{position:absolute;inset:0;border:0;width:100%;height:100%;background:white}
+iframe[aria-hidden=true]{visibility:hidden;pointer-events:none}
+</style></head>
+<body><nav><button aria-pressed="false">V3 글리머</button><button aria-pressed="true">V4 ChatGPT</button><a href="../v4/">원본 ↗</a></nav>
+<main><iframe src="../v3/" title="V3 글리머" aria-hidden="true"></iframe><iframe src="../v4/" title="V4 ChatGPT" aria-hidden="false"></iframe></main>
+<script>
+const frames=document.querySelectorAll('iframe')
+const buttons=document.querySelectorAll('button')
+buttons.forEach((b,i)=>b.onclick=()=>{
+ frames.forEach((f,j)=>{f.setAttribute('aria-hidden',i!==j);buttons[j].setAttribute('aria-pressed',i===j)})
+ document.querySelector('a').href=frames[i].src
+})
+</script></body></html>
