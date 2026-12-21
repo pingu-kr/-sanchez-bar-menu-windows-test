@@ -172,13 +172,16 @@ main {
   z-index: 30;
   display: grid;
   place-items: end center;
-  background: linear-gradient(rgba(7, 21, 29, 0.03), rgba(7, 21, 29, 0.31)),
-    url("assets/sanchez-notice-beach-bar-portrait.png") center -58px / cover no-repeat;
+  background: url("assets/sanchez-notice-beach-bar-portrait.png") center -58px / cover no-repeat;
 }
 .notice.closed { display: none; }
 body.notice-open {
   overflow: hidden;
   height: 100dvh;
+}
+body.notice-open main,
+body.notice-open .tabs {
+  visibility: hidden;
 }
 .notice-card {
   position: relative;
@@ -188,7 +191,7 @@ body.notice-open {
   flex-direction: column;
   padding: 26px 24px 30px;
   border-radius: var(--radius-lg) var(--radius-lg) 0 0;
-  background: linear-gradient(rgba(8, 36, 46, 0.97), #08242e);
+  background: #08242eaa;
   color: var(--cream);
   text-align: center;
 }
