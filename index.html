@@ -15,7 +15,8 @@ main{max-width:760px;margin:4px auto 0;padding:12px 22px 40px;background:#fffaf0
 .notice h1{margin:0 0 16px;color:#ffd782;font-size:22px}.notice p{margin:0;padding:10px 0;font-size:15px}.notice p+p{border-top:1px solid #fff6df42}
 .notice .choices{display:flex;gap:7px;margin-bottom:17px}.notice .choices button{flex:1;background:#fff2;color:#fff;border:0;border-radius:999px;padding:9px 11px;font-weight:700}
 .notice .choices button.active{background:#f1b44d;color:#18343b}.notice #enter{width:100%;margin-top:15px;background:#f1b44d;color:#173b43;font-size:16px;border:0;border-radius:999px;padding:12px}
-.wifi-panel{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:24px;background:linear-gradient(#07151d44,#07151db0),url('assets/sanchez-notice-beach-bar-portrait.png') center/cover}
+.wifi-panel{position:fixed;inset:0;z-index:40;display:none;place-items:center;padding:24px;background:linear-gradient(#07151d44,#07151db0),url('assets/sanchez-notice-beach-bar-portrait.png') center/cover}
+.wifi-panel.open{display:grid}
 .wifi-card{position:relative;width:min(100%,420px);padding:35px 24px 26px;border-radius:26px;background:#08242ee8;color:#fffaf0;text-align:center}
 .wifi-card h1{margin:0;color:#ffd782;font-size:24px}.wifi-card img{width:min(100%,270px);border:10px solid #fffdf6;border-radius:8px}
 #instagram-link{position:absolute;top:18px;right:18px;width:46px;height:46px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(135deg,#833ab4,#fd1d1d 52%,#fcaf45);color:#fff}
@@ -55,9 +56,9 @@ function render() {
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-lang]');
   if (b) { lang = b.dataset.lang; render(); return; }
-  if (e.target.closest('[data-wifi]')) { $('wifi-panel').hidden = false; return; }
+  if (e.target.closest('[data-wifi]')) { $('wifi-panel').classList.add('open'); return; }
 });
-$('wifi-home').onclick = () => $('wifi-panel').hidden = true;
+$('wifi-home').onclick = () => $('wifi-panel').classList.remove('open');
 $('enter').onclick = () => { $('notice').remove(); window.scrollTo({ top: 0, behavior: 'instant' }); };
 const ig = document.createElement('a');
 ig.id = 'instagram-link'; ig.href = 'https://www.instagram.com/sanchez_makgeolli/'; ig.target = '_blank'; ig.rel = 'noopener noreferrer';
