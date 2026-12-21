@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fff5dc">
+<title>산체스 막걸리 · Sanchez</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css?v=6">
+<script defer src="menu.js"></script>
+<script defer src="app.js?v=6"></script>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="flower" viewBox="0 0 32 32">
+  <g fill="currentColor" stroke="none">
+   <ellipse cx="16" cy="8" rx="3.15" ry="7.2" transform="rotate(0 16 16)"/>
+   <ellipse cx="16" cy="8" rx="3.15" ry="7.2" transform="rotate(45 16 16)"/>
+   <ellipse cx="16" cy="8" rx="3.15" ry="7.2" transform="rotate(90 16 16)"/>
+   <ellipse cx="16" cy="8" rx="3.15" ry="7.2" transform="rotate(135 16 16)"/>
+   <ellipse cx="16" cy="8" rx="3.15" ry="7.2" transform="rotate(180 16 16)"/>
+   <ellipse cx="16" cy="8" rx="3.15" ry="7.2" transform="rotate(225 16 16)"/>
+   <ellipse cx="16" cy="8" rx="3.15" ry="7.2" transform="rotate(270 16 16)"/>
+   <ellipse cx="16" cy="8" rx="3.15" ry="7.2" transform="rotate(315 16 16)"/>
+  </g>
+  <circle cx="16" cy="16" r="4.2" fill="var(--blue)" stroke="var(--paper)" stroke-width="1.8"/>
+ </symbol>
+ <symbol id="bowl" viewBox="0 0 40 32">
+  <path fill="currentColor" stroke="none" d="M1 12h38c-1 8-6 13-14 15l2 3H13l2-3C7 25 2 20 1 12Z"/>
+  <path stroke="var(--paper)" d="M8 16q3 6 10 7"/>
+  <path class="rust" stroke-width="2.5" d="M13 8c-4-4 4-3 1-7m6 7c-4-4 4-3 1-7m6 7c-4-4 4-3 1-7"/>
+ </symbol>
+ <symbol id="info" viewBox="0 0 24 24">
+  <circle cx="12" cy="12" r="9.5"/>
+  <path d="M10 11h2v6m-2 0h4"/>
+  <circle class="dot" cx="12" cy="7.2" r="1.45"/>
+ </symbol>
+ <symbol id="wifi" viewBox="0 0 24 24">
+  <path d="M1 8.5Q12-1 23 8.5M4.4 12Q12 5.5 19.6 12M7.7 15.5Q12 12 16.3 15.5"/>
+  <circle class="dot" cx="12" cy="19.2" r="1.65"/>
+ </symbol>
+ <symbol id="insta" viewBox="0 0 24 24">
+  <rect x="2.6" y="2.6" width="18.8" height="18.8" rx="5.7"/>
+  <circle cx="12" cy="12" r="4.35"/><circle class="dot" cx="17.55" cy="6.55" r="1.35"/>
+ </symbol>
+ <symbol id="time" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 6.5V12l4 2"/></symbol>
+ <symbol id="door" viewBox="0 0 24 24"><path d="M3 21h18M6 21V3h12v18m-4-9h.8"/></symbol>
+ <symbol id="glass" viewBox="0 0 24 24"><path d="M4 3h16l-2.6 18H6.6ZM5 10q3-2 7 0t7 0"/></symbol>
+ <symbol id="bell" viewBox="0 0 24 24"><path d="M2 19h20M3 16a9 9 0 0 1 18 0ZM12 7V4m-2 0h4"/></symbol>
+</svg>
+<header id="welcome">
+ <div class="bar">
+  <h1><img src="sanchez.svg" alt="Sanchez"><span>막걸리</span></h1>
+  <div id="langs"><button lang="ko">한국어</button><button lang="en" aria-label="English">EN</button><button lang="ja">日本語</button></div>
+ </div>
+ <div class="poster">
+  <img src="fiesta.webp" fetchpriority="high" alt="">
+ </div>
+ <div class="welcome-body">
+  <div class="instructions">
+   <h2><svg aria-hidden="true"><use href="#flower"/></svg><span data-info>이용 안내</span><svg aria-hidden="true"><use href="#flower"/></svg></h2>
+   <p id="host">혼자 운영하는 작은 가게예요.</p>
+   <p id="order">주문은 <b>바에서</b> 부탁드려요.</p>
+  </div>
+  <dl class="rules">
+   <dt><svg aria-hidden="true"><use href="#time"/></svg>이용 시간</dt><dd>테이블당 2시간</dd>
+   <dt><svg aria-hidden="true"><use href="#glass"/></svg>물</dt><dd>냉장고에서 꺼내 드세요.</dd>
+   <dt><svg aria-hidden="true"><use href="#door"/></svg>화장실</dt><dd>1층 · 비밀번호 0000* (테스트용)</dd>
+  </dl>
+  <div class="action">
+   <button id="enter" type="button" aria-controls="menu"><span>메뉴판 보기</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h19m-7-7 7 7-7 7"/></svg></button>
+   <div class="links">
+    <button data-open="wifi" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#wifi"/></svg><span data-wifi>와이파이</span></button>
+    <a href="https://www.instagram.com/sanchez_makgeolli/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#insta"/></svg><span class="social">인스타그램</span></a>
+   </div>
+  </div>
+ </div>
+</header>
+<main hidden id="menu" tabindex="-1">
+ <div class="dock">
+  <div class="tools">
+   <button id="home"><img src="sanchez.svg" width="104" alt="Sanchez"></button>
+   <button data-open="info" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#info"/></svg><span data-info></span></button>
+   <button id="find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7"/></svg></button>
+  </div>
+  <form hidden role="search"><input type="search" id="query" autocomplete="off"><button type="button" id="cancel"></button></form>
+  <nav></nav>
+ </div>
+ <div id="list"></div><p id="empty" role="status" hidden></p>
+ <footer><svg aria-hidden="true"><use href="#bowl"/></svg><p></p><div class="footlinks"></div></footer>
+</main>
+<dialog aria-labelledby="heading">
+ <div class="sheet">
+  <div class="sheetbar">
+   <h2 id="heading"><button data-pane="info" data-info></button><button data-pane="wifi" data-wifi></button></h2>
+   <button id="close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+  </div>
+  <div class="panes"><dl class="details"></dl>
+  <div id="qr"><img src="assets/IMG_1542.jpg" width="188" height="188" alt="Test QR"><p></p></div></div>
+ </div>
+</dialog>
+</body></html>

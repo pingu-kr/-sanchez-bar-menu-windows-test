@@ -52,15 +52,24 @@ shutil.copyfile(out/'v3'/'assets'/'IMG_1542.jpg',out/'v4'/'assets'/'IMG_1542.jpg
 import os
 revision = os.environ.get('GITHUB_SHA','local')[:12]
 comparison = (root/'compare'/'index.html').read_text(encoding='utf-8')
-for name in ('v3','v4','v5'):
+for name in ('v3','v4','v5','v6'):
     comparison = comparison.replace(f'src="../{name}/"',f'src="../{name}/?rev={revision}"')
 (out/'compare'/'index.html').write_text(comparison,encoding='utf-8')
 # The new design uses the same vetted artwork, translations, prices and test QR.
 shutil.copytree(out/'v4', out/'v5')
 for name in ('index.html','app.js','style.css'):
     shutil.copyfile(root/'v5'/name,out/'v5'/name)
-shutil.copytree(out/'v5', out/'latest', dirs_exist_ok=True)
-(out/'index.html').write_text('''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sanchez Menu Test</title><style>body{font-family:sans-serif;max-width:520px;margin:40px auto;padding:0 20px}h1{font-size:24px}a{display:block;padding:14px;margin:10px 0;border:1px solid #ccc;color:#111;text-decoration:none}</style></head><body><h1>Sanchez Menu — Test Versions</h1><p>공개 테스트용 버전 선택 페이지입니다. 실제 운영 정보는 포함되지 않습니다.</p><a href="v1/">v1 — 기존 버전</a><a href="v2/">v2 — 미색 메뉴판</a><a href="v3/">v3 — 첫 화면 개선</a><a href="v4/">v4 — 산체스 호랑이</a><a href="v5/">v5 — 산체스 호랑이 · 새 버전</a><a href="compare/">V3 · V4 · V5 비교하기</a><a href="latest/">latest — 가장 최신 버전 (v5)</a></body></html>''', encoding='utf-8')
+# Only reuse known public menu data, wordmark and generated demo QR.
+v6=out/'v6'
+(v6/'assets').mkdir(parents=True)
+for name in ('sanchez.svg','menu.js','assets/IMG_1542.jpg'):
+    shutil.copyfile(out/'v4'/name,v6/name)
+for name in ('app.js','style.css','fiesta.webp'):
+    shutil.copyfile(root/'v6'/name,v6/name)
+landing=(root/'v6'/'index.html').read_text(encoding='utf-8')
+(v6/'index.html').write_text(landing.replace('?v=6"',f'?v={revision}"'),encoding='utf-8')
+shutil.copytree(v6, out/'latest', dirs_exist_ok=True)
+(out/'index.html').write_text('''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sanchez Menu Test</title><style>body{font-family:sans-serif;max-width:520px;margin:40px auto;padding:0 20px}h1{font-size:24px}a{display:block;padding:14px;margin:10px 0;border:1px solid #ccc;color:#111;text-decoration:none}</style></head><body><h1>Sanchez Menu — Test Versions</h1><p>공개 테스트용 버전 선택 페이지입니다. 실제 운영 정보는 포함되지 않습니다.</p><a href="v1/">v1 — 기존 버전</a><a href="v2/">v2 — 미색 메뉴판</a><a href="v3/">v3 — 첫 화면 개선</a><a href="v4/">v4 — 산체스 호랑이</a><a href="v5/">v5 — 산체스 호랑이 · 이용 안내</a><a href="v6/">v6 — 산체스 이용 안내</a><a href="compare/">V3 · V4 · V5 · V6 비교하기</a><a href="latest/">latest — 가장 최신 버전 (v6)</a></body></html>''', encoding='utf-8')
 # Security scan: fail if real passcode or secrets remain in _site
 bad=[]
 for p in out.rglob('*'):
@@ -69,4 +78,3 @@ for p in out.rglob('*'):
         if '1004*' in t or 'ghp_' in t or 'sk-' in t or 'BEGIN PRIVATE' in t: bad.append(str(p))
 if bad: raise SystemExit(f'SENSITIVE CONTENT FOUND: {bad}')
 print('site built and sanitized')
-
