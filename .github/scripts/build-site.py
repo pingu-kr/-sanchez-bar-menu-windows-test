@@ -49,8 +49,12 @@ for name in ('index.html','app.js','menu.js','style.css','sanchez.svg','tiger.we
 shutil.copyfile(out/'v3'/'assets'/'IMG_1542.jpg',out/'v4'/'assets'/'IMG_1542.jpg')
 (out/'compare').mkdir()
 shutil.copyfile(root/'compare'/'index.html',out/'compare'/'index.html')
-shutil.copytree(out/'v4', out/'latest', dirs_exist_ok=True)
-(out/'index.html').write_text('''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sanchez Menu Test</title><style>body{font-family:sans-serif;max-width:520px;margin:40px auto;padding:0 20px}h1{font-size:24px}a{display:block;padding:14px;margin:10px 0;border:1px solid #ccc;color:#111;text-decoration:none}</style></head><body><h1>Sanchez Menu — Test Versions</h1><p>공개 테스트용 버전 선택 페이지입니다. 실제 운영 정보는 포함되지 않습니다.</p><a href="v1/">v1 — 기존 버전</a><a href="v2/">v2 — 미색 메뉴판</a><a href="v3/">v3 — 첫 화면 개선</a><a href="v4/">v4 — 산체스 호랑이</a><a href="compare/">V3 · V4 비교하기</a><a href="latest/">latest — 가장 최신 버전 (v4)</a></body></html>''', encoding='utf-8')
+# The new design uses the same vetted artwork, translations, prices and test QR.
+shutil.copytree(out/'v4', out/'v5')
+for name in ('index.html','app.js','style.css'):
+    shutil.copyfile(root/'v5'/name,out/'v5'/name)
+shutil.copytree(out/'v5', out/'latest', dirs_exist_ok=True)
+(out/'index.html').write_text('''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sanchez Menu Test</title><style>body{font-family:sans-serif;max-width:520px;margin:40px auto;padding:0 20px}h1{font-size:24px}a{display:block;padding:14px;margin:10px 0;border:1px solid #ccc;color:#111;text-decoration:none}</style></head><body><h1>Sanchez Menu — Test Versions</h1><p>공개 테스트용 버전 선택 페이지입니다. 실제 운영 정보는 포함되지 않습니다.</p><a href="v1/">v1 — 기존 버전</a><a href="v2/">v2 — 미색 메뉴판</a><a href="v3/">v3 — 첫 화면 개선</a><a href="v4/">v4 — 산체스 호랑이</a><a href="v5/">v5 — 산체스 호랑이 · 새 버전</a><a href="compare/">V3 · V4 · V5 비교하기</a><a href="latest/">latest — 가장 최신 버전 (v5)</a></body></html>''', encoding='utf-8')
 # Security scan: fail if real passcode or secrets remain in _site
 bad=[]
 for p in out.rglob('*'):
@@ -59,3 +63,4 @@ for p in out.rglob('*'):
         if '1004*' in t or 'ghp_' in t or 'sk-' in t or 'BEGIN PRIVATE' in t: bad.append(str(p))
 if bad: raise SystemExit(f'SENSITIVE CONTENT FOUND: {bad}')
 print('site built and sanitized')
+

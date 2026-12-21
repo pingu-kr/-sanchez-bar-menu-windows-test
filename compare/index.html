@@ -1,15 +1,30 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>산체스 · V3 / V4</title>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>산체스 · V3 / V4 / V5</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#18191d;color:white;height:100vh;height:100dvh;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top);font:14px system-ui}
 nav{display:flex;align-items:center;padding:4px max(8px,env(safe-area-inset-left),env(safe-area-inset-right));gap:4px}
-button,a{font:inherit;font-weight:600;color:#ddd;min-height:44px;display:grid;place-items:center;cursor:pointer;border:0;background:none;border-radius:6px;text-decoration:none}
+button,a,select{font:inherit;font-weight:600;color:#ddd;min-height:44px;display:grid;place-items:center;cursor:pointer;border:0;background:none;border-radius:6px;text-decoration:none}
 button{flex:1}a{padding:0 11px}button[aria-pressed=true]{background:#fff5dc;color:#16244c}
-main{position:relative;flex:1}iframe{position:absolute;inset:0;border:0;width:100%;height:100%;background:white}
+main{position:relative;flex:1;overflow:auto}
+iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff5dc}
 iframe[aria-hidden=true]{visibility:hidden;pointer-events:none}
+select{display:none;background:#333;padding:0 8px}
+@media(min-width:760px){select{display:block}iframe{width:var(--w,100%);height:var(--h,100%);margin-inline:auto}}
+@media(max-width:374px){button,a{font-size:13px;padding:0 3px}}
 </style></head>
-<body><nav><button aria-pressed="false">V3 글리머</button><button aria-pressed="true">V4 ChatGPT</button><a href="../v4/">원본 ↗</a></nav>
-<main><iframe src="../v3/" title="V3 글리머" aria-hidden="true"></iframe><iframe src="../v4/" title="V4 ChatGPT" aria-hidden="false"></iframe></main>
+<body>
+<nav>
+ <button aria-pressed="false">V3 글리머</button>
+ <button aria-pressed="false">V4 이전</button>
+ <button aria-pressed="true">V5 새 버전</button>
+ <select aria-label="화면 크기"><option value="">창 크기</option><option value="375x667">375 × 667</option><option value="390x844">390 × 844</option><option value="420x912">420 × 912</option></select>
+ <a href="../v5/">원본 ↗</a>
+</nav>
+<main>
+ <iframe src="../v3/" title="V3 글리머" aria-hidden="true"></iframe>
+ <iframe src="../v4/" title="V4 이전" aria-hidden="true"></iframe>
+ <iframe src="../v5/" title="V5 새 버전" aria-hidden="false"></iframe>
+</main>
 <script>
 const frames=document.querySelectorAll('iframe')
 const buttons=document.querySelectorAll('button')
@@ -17,4 +32,10 @@ buttons.forEach((b,i)=>b.onclick=()=>{
  frames.forEach((f,j)=>{f.setAttribute('aria-hidden',i!==j);buttons[j].setAttribute('aria-pressed',i===j)})
  document.querySelector('a').href=frames[i].src
 })
+document.querySelector('select').onchange=e=>{
+ const [w,h]=e.target.value.split('x')
+ const style=document.querySelector('main').style
+ style.setProperty('--w',w?w+'px':'100%')
+ style.setProperty('--h',h?h+'px':'100%')
+}
 </script></body></html>
